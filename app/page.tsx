@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import CompoundChart from "./components/CompoundChart";
 import EmbeddingBars from "./components/EmbeddingBars";
+import FeedbackLoop from "./components/FeedbackLoop";
 import PeopleGraph from "./components/PeopleGraph";
 import Reveal from "./components/Reveal";
 import StreamsGraph from "./components/StreamsGraph";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, LINKEDIN_URL, TWITTER_HANDLE, TWITTER_URL } from "./site";
 
 const ANTP_DESCRIPTION =
   "Builds a model of your physical, mental and economic health and connects the dots you can't on your own.";
@@ -28,6 +29,8 @@ const faqs = [
   },
 ];
 
+const founders = ["Mohamed Tah", "Ali Elnefeidi"];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -40,6 +43,8 @@ const jsonLd = {
       slogan: SITE_TAGLINE,
       description: SITE_DESCRIPTION,
       foundingDate: "2026",
+      sameAs: [TWITTER_URL, LINKEDIN_URL],
+      founder: founders.map((name) => ({ "@type": "Person", name })),
       logo: {
         "@type": "ImageObject",
         "@id": `${SITE_URL}/#logo`,
@@ -324,6 +329,30 @@ export default function Home() {
           </Reveal>
         </section>
 
+        {/* ---------- team ---------- */}
+        <Section
+          kicker="The team"
+          title="Built with the people who use it."
+          visual={<FeedbackLoop />}
+          caption="Listen, change, test, repeat."
+        >
+          <p>
+            Voidback is built by its founders, {founders[0]} and {founders[1]}. We work every day to
+            get things done. We listen to our beta testers, change the product based on what they
+            tell us, and then do it all again.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-[var(--cream)]">
+            {founders.map((name) => (
+              <li key={name}>
+                {name}
+                <span className="block text-xs uppercase tracking-[0.2em] text-[var(--cream-dim)]">
+                  Founder
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         {/* ---------- questions ---------- */}
         <section className="mx-auto w-full max-w-2xl px-6 pb-24 sm:pb-32">
           <Reveal>
@@ -342,12 +371,20 @@ export default function Home() {
 
       <footer className="flex flex-col items-center gap-3 px-8 pb-10 text-center text-xs tracking-wide text-[var(--cream-dim)]">
         <a
-          href="https://neuralor.substack.com"
+          href={TWITTER_URL}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="me noopener noreferrer"
           className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:text-[var(--cream)] hover:decoration-[var(--cream)]"
         >
-          Neuralor, the founder&apos;s writing
+          @{TWITTER_HANDLE} on X
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="me noopener noreferrer"
+          className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:text-[var(--cream)] hover:decoration-[var(--cream)]"
+        >
+          Voidback on LinkedIn
         </a>
         <span>© 2026 Voidback, Inc.</span>
       </footer>

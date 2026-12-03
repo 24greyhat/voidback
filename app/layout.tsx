@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from "./site";
 
 const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
 
@@ -46,7 +52,13 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title, description: SITE_DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    site: `@${TWITTER_HANDLE}`,
+    creator: `@${TWITTER_HANDLE}`,
+    title,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {
