@@ -29,7 +29,19 @@ const faqs = [
   },
 ];
 
-const founders = ["Mohamed Tah", "Ali Elnefeidi"];
+// Both founders have equal standing: same markup, same styling, same data.
+const founders = [
+  {
+    name: "Mohamed Tah",
+    linkedin: "https://www.linkedin.com/in/mohamed-tah-7a73393b1/",
+  },
+  {
+    name: "Ali Elnefeidi",
+    linkedin: "https://www.linkedin.com/in/ali-elnefeidi-11478923b",
+  },
+];
+const founderId = (name: string) =>
+  `${SITE_URL}/#${name.toLowerCase().replace(/\s+/g, "-")}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -44,7 +56,7 @@ const jsonLd = {
       description: SITE_DESCRIPTION,
       foundingDate: "2026",
       sameAs: [TWITTER_URL, LINKEDIN_URL],
-      founder: founders.map((name) => ({ "@type": "Person", name })),
+      founder: founders.map((f) => ({ "@id": founderId(f.name) })),
       logo: {
         "@type": "ImageObject",
         "@id": `${SITE_URL}/#logo`,
@@ -64,6 +76,15 @@ const jsonLd = {
         "Privacy-preserving embeddings",
       ],
     },
+    ...founders.map((f) => ({
+      "@type": "Person",
+      "@id": founderId(f.name),
+      name: f.name,
+      jobTitle: "Founder",
+      url: f.linkedin,
+      sameAs: [f.linkedin],
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+    })),
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
@@ -337,15 +358,22 @@ export default function Home() {
           caption="Listen, change, test, repeat."
         >
           <p>
-            Voidback is built by its founders, {founders[0]} and {founders[1]}. We work every day to
+            Voidback is built by its founders, {founders[0].name} &amp; {founders[1].name}. We work every day to
             get things done. We listen to our beta testers, change the product based on what they
             tell us, and then do it all again.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-[var(--cream)]">
-            {founders.map((name) => (
-              <li key={name}>
-                {name}
-                <span className="block text-xs uppercase tracking-[0.2em] text-[var(--cream-dim)]">
+          <ul className="mt-8 grid max-w-md grid-cols-2 gap-6 text-[var(--cream)]">
+            {founders.map((f) => (
+              <li key={f.name}>
+                <a
+                  href={f.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:decoration-[var(--cream)]"
+                >
+                  {f.name}
+                </a>
+                <span className="mt-1 block text-xs uppercase tracking-[0.2em] text-[var(--cream-dim)]">
                   Founder
                 </span>
               </li>
