@@ -335,10 +335,6 @@ export default function Home() {
             <img src="/antp-mark.png" alt="ANTP logo" loading="lazy" decoding="async" width={269} height={352} className="h-24 w-auto" />
             <h2 className="text-4xl font-light tracking-[-0.02em] sm:text-5xl">ANTP</h2>
             <p className="max-w-md text-base leading-relaxed sm:text-lg">{ANTP_DESCRIPTION}</p>
-            <p className="max-w-md text-sm leading-relaxed text-[var(--cream-dim)]">
-              An AI that manages you the way a great manager would, learns your personality, tracks
-              your body and work, and keeps you on track.
-            </p>
             <a
               href="https://antplatform.ai"
               target="_blank"
