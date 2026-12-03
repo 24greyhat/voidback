@@ -1,17 +1,43 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "./site";
 
-const title = "Voidback — optimizing human quality of life, output and creativity";
+const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  formatDetection: { email: false, address: false, telephone: false },
   alternates: { canonical: "/" },
-  keywords: ["Voidback", "ANTP", "AI manager", "productivity", "human output", "creativity"],
-  robots: { index: true, follow: true },
+  keywords: [
+    "Voidback",
+    "ANTP",
+    "AI manager",
+    "personal AI",
+    "personal context model",
+    "human context layers",
+    "AI that knows you",
+    "wearable data AI",
+    "AI life management",
+    "privacy-first AI",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     url: "/",

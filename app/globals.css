@@ -16,6 +16,7 @@
 html {
   background: var(--noire);
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -23,10 +24,216 @@ body {
   color: var(--cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 ::selection {
   background: var(--cream);
   color: var(--noire);
 }
-html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal[data-armed]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal[data-armed]:not([data-in]) * {
+  animation-play-state: paused;
+}
+
+/* ---------- hero ---------- */
+.hero-in {
+  animation: fadeup 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgba(239, 232, 216, 0.08), transparent);
+  animation: breathe 9s ease-in-out infinite;
+}
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+/* ---------- graphs ---------- */
+.g-line {
+  fill: none;
+  stroke: var(--cream);
+  stroke-opacity: 0.3;
+  stroke-width: 1.2;
+}
+.g-dim {
+  stroke-opacity: 0.13;
+}
+.g-curve {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.g-fill {
+  fill: var(--cream);
+}
+.g-label {
+  fill: var(--cream-dim);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+.g-bright {
+  fill: var(--cream);
+}
+.g-pill {
+  fill: rgba(239, 232, 216, 0.08);
+  stroke: var(--cream);
+  stroke-opacity: 0.3;
+}
+
+.draw {
+  stroke-linecap: round;
+}
+.reveal[data-armed]:not([data-in]) .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.reveal[data-in] .draw {
+  animation: draw 2.2s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.reveal[data-armed]:not([data-in]) .pop {
+  opacity: 0;
+}
+.reveal[data-in] .pop {
+  animation: pop 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+.ring,
+.core,
+.node,
+.hull,
+.you-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ring {
+  fill: none;
+  stroke: var(--cream);
+  stroke-opacity: 0.3;
+  animation: ringpulse 4.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.core {
+  animation: corepulse 3s ease-in-out infinite;
+}
+.insight {
+  animation: insight 9s ease-in-out infinite;
+}
+.node {
+  fill-opacity: 0.7;
+  animation: twinkle var(--t, 4s) ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.mate {
+  animation: mate 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.hull {
+  fill: none;
+  stroke: var(--cream);
+  stroke-opacity: 0.16;
+  stroke-dasharray: 3 8;
+  animation: spin 90s linear infinite;
+}
+.you-ring {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 1.5;
+  animation: youring 2.8s ease-out infinite;
+}
+
+.ebar {
+  display: block;
+  height: 100%;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--cream);
+  opacity: 0.75;
+  transform-origin: bottom;
+  transform: scaleY(var(--h));
+  animation: ebar 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ringpulse {
+  0%, 100% { transform: scale(1); stroke-opacity: 0.32; }
+  50% { transform: scale(1.07); stroke-opacity: 0.1; }
+}
+@keyframes corepulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+@keyframes insight {
+  0%, 8% { opacity: 0; transform: translateY(8px); }
+  18%, 72% { opacity: 1; transform: none; }
+  84%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.55); }
+}
+@keyframes mate {
+  0%, 100% { stroke-opacity: 0.1; }
+  50% { stroke-opacity: 0.6; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes youring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+@keyframes ebar {
+  0%, 100% { transform: scaleY(var(--h)); }
+  50% { transform: scaleY(var(--h2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal[data-armed]:not([data-in]) { opacity: 1; transform: none; }
+  .reveal[data-armed]:not([data-in]) .draw { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .reveal[data-armed]:not([data-in]) .pop { opacity: 1; }
+  .flow, .you-ring { display: none; }
+}

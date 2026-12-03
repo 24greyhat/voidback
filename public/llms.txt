@@ -1,0 +1,13 @@
+# Voidback
+
+> Voidback builds context layers that turn many streams of data (body, mind, money, work, habits) into an accurate model of a person, and connects the dots they can't. Human context layers that compound. Voidback is a Delaware C corporation registered in 2026.
+
+## Core argument
+You can't optimize a life you haven't modeled. Optimizing for an inaccurate model built on insufficient data is optimizing for a guess, so Voidback starts with the model: multiple streams of data form one model of a person. Models are clustered with like-minded people (anonymously) so they can learn how similar people operate and what went wrong in lives like yours. People are represented as embeddings that only Voidback's agents can interpret, and everything vanishes at the user's request.
+
+## Product
+- [ANTP](https://antplatform.ai): an AI manager for people with no natural structure. Builds a model of your physical, mental and economic health and connects the dots you can't on your own.
+
+## Links
+- [Voidback](https://voidback.com)
+- [Neuralor](https://neuralor.substack.com): the founder's personal writing (not an official Voidback channel)
