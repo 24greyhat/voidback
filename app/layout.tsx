@@ -22,29 +22,8 @@ export const metadata: Metadata = {
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
   alternates: { canonical: "/" },
-  keywords: [
-    "Voidback",
-    "ANTP",
-    "post-AGI platform",
-    "AI for everyday life",
-    "personal AI",
-    "AI life platform",
-    "AI health patterns",
-    "AI financial services",
-    "AI mental health support",
-    "privacy-first AI",
-  ],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  // In development: keep out of search results. Restore index/follow when live.
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     url: "/",

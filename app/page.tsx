@@ -262,7 +262,7 @@ export default function Home() {
   if (UNDER_DEVELOPMENT) {
     return (
       <main className="flex min-h-svh items-center justify-center px-6">
-        <p className="font-serif text-2xl text-[var(--ink)] sm:text-4xl">Voidback under construction</p>
+        <p className="font-serif text-2xl text-[var(--ink)] sm:text-4xl">Voidback Financial Services under construction</p>
       </main>
     );
   }
