@@ -255,7 +255,21 @@ function Scene({
   );
 }
 
+// Flip to false to show the full site. While true, visitors see only the banner.
+const UNDER_DEVELOPMENT = true;
+
 export default function Home() {
+  if (UNDER_DEVELOPMENT) {
+    return (
+      <main className="flex min-h-svh items-center justify-center px-6">
+        <p className="font-serif text-2xl text-[var(--ink)] sm:text-4xl">Voidback under construction</p>
+      </main>
+    );
+  }
+  return <FullSite />;
+}
+
+function FullSite() {
   return (
     <>
       <script
