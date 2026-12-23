@@ -221,3 +221,14 @@ details[open] .plus {
 .logo-white { filter: brightness(0) invert(1); }
 .reel-track { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .reel { -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+
+/* ---------- under construction ---------- */
+.tick { position: absolute; width: 18px; height: 18px; border-color: var(--ink-dim); opacity: 0.6; }
+.tick.tl { top: 28px; left: 28px; border-top: 1px solid; border-left: 1px solid; }
+.tick.tr { top: 28px; right: 28px; border-top: 1px solid; border-right: 1px solid; }
+.tick.bl { bottom: 28px; left: 28px; border-bottom: 1px solid; border-left: 1px solid; }
+.tick.br { bottom: 28px; right: 28px; border-bottom: 1px solid; border-right: 1px solid; }
+.build-bar { animation: build 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes build { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+.status-dot { width: 7px; height: 7px; background: var(--accent); animation: blink 1.6s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
