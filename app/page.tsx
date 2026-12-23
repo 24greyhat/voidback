@@ -266,6 +266,11 @@ export default function Home() {
       />
       <ScrollProgress />
 
+      {/* ---------- notice ---------- */}
+      <div className="mono border-b border-[var(--rule)] bg-[var(--band)] px-6 py-2 text-center text-[11px] text-[var(--ink-dim)]">
+        Site under development
+      </div>
+
       {/* ---------- header ---------- */}
       <header className="border-b border-[var(--rule)] px-6 py-4">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
