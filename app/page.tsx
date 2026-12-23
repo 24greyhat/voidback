@@ -1,33 +1,112 @@
 import type { ReactNode } from "react";
-import CompoundChart from "./components/CompoundChart";
-import EmbeddingBars from "./components/EmbeddingBars";
-import FeedbackLoop from "./components/FeedbackLoop";
-import PeopleGraph from "./components/PeopleGraph";
+import AreasCycle from "./components/AreasCycle";
 import Reveal from "./components/Reveal";
-import StreamsGraph from "./components/StreamsGraph";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, LINKEDIN_URL, TWITTER_HANDLE, TWITTER_URL } from "./site";
+import ScrollProgress from "./components/ScrollProgress";
+import {
+  LINKEDIN_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  TWITTER_HANDLE,
+  TWITTER_URL,
+} from "./site";
 
 const ANTP_DESCRIPTION =
-  "Builds a model of your physical, mental and economic health and connects the dots you can't on your own.";
+  "An agent for every part of your life, plus a social layer to connect, network or scroll. It builds a model of your body, mind and money and spots patterns you'd miss on your own.";
+
+const link =
+  "underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--ink)]";
+
+const HEADLINE = "A platform for those who want to grow in a time where all it takes is a will.";
+
+const antpScreens = [
+  {
+    src: "/screens/antp-dashboard.jpg",
+    alt: "ANTP home screen showing quality of life, body, nutrition, goals and work cards",
+    caption: "Your day at a glance",
+  },
+  {
+    src: "/screens/antp-life-areas.jpg",
+    alt: "ANTP screen with tiles for finances, training, steps, customization, settings and the agent",
+    caption: "A tile for each area",
+  },
+  {
+    src: "/screens/antp-nutrition.jpg",
+    alt: "ANTP nutrition screen with macros and micronutrients labeled as estimates",
+    caption: "Food, in plain numbers",
+  },
+  {
+    src: "/screens/antp-stress.jpg",
+    alt: "ANTP stress screen with charts from the body and from journal writing, marked not a diagnosis",
+    caption: "Stress, honestly labeled",
+  },
+];
+
+type Shot = { src: string; alt: string; caption: string };
+
+const socialScreens: Shot[] = [
+  {
+    src: "/screens/antp-social-friends.jpg",
+    alt: "ANTP social feed with stories, posts and friends who are already on the app",
+    caption: "Your friends are already here",
+  },
+  {
+    src: "/screens/antp-social-stories.jpg",
+    alt: "ANTP story with a music card and quick emoji reactions",
+    caption: "Stories, with music and reactions",
+  },
+  {
+    src: "/screens/antp-social-tapes.jpg",
+    alt: "ANTP Tapes, a vertical video feed with likes, comments and shares",
+    caption: "Tapes, a feed to scroll",
+  },
+];
+
+function Shots({ items, cols, round = "rounded-sm" }: { items: Shot[]; cols: string; round?: string }) {
+  return (
+    <ul
+      className={`-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 ${cols}`}
+    >
+      {items.map((sc) => (
+        <li key={sc.src} className="min-w-[70%] snap-center sm:min-w-0">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={sc.src}
+              alt={sc.alt}
+              decoding="async"
+              width={600}
+              height={775}
+              className={`w-full border border-[var(--rule)] bg-[var(--paper)] ${round}`}
+            />
+            <figcaption className="mt-3 text-sm text-[var(--ink-dim)]">{sc.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const faqs = [
   {
-    q: "What things?",
-    a: "Context layers. They take multiple inputs and form one output: a model of you. Then we build solutions for the problems you face, because the models we build know you.",
+    q: "What is Voidback?",
+    a: "A company building a platform for people who want to grow. We use AI to make everyday problems simpler.",
   },
   {
-    q: "Everyone is doing that, what makes you different?",
-    a: "ChatGPT knows your chat history and your name. Google knows your searches, your email and your Gemini conversations. Claude knows your code, decks and documents. The models we build know your body (through wearables), your work, your vents and your struggles, your physical and mental hardships, and your ambitions. We don't know anything about you, and everything vanishes at your request. The models are objective: if we don't improve your life, we aren't doing our job. They form a real model and tailor solutions to it, connecting your model closer to the world model, so you can succeed in the real world and not just in your version of it.",
+    q: "What is ANTP?",
+    a: "Our first product: an agent for every part of your life, plus a social layer to connect, network or scroll. It is with beta testers now, and their feedback drives every change.",
   },
   {
-    q: "Where's the moat in this?",
-    a: "You are the moat. If we improve your life even a little, then our context layer worked, and our model of you is accurate enough to affect your life positively. One person whose life we've optimized, even by a little, is the proof.",
+    q: "What makes it different?",
+    a: "Most AI sees one slice of you. Our models see all of it, together. We know nothing about you, and everything vanishes when you ask.",
   },
   {
-    q: "Sounds like AI slop!",
-    a: "You're reading, you're engaged, you gave some of your time to this; might as well try and come to a real conclusion on your own.",
+    q: "Can I leave?",
+    a: "Yes, any time. Or never join. Everything vanishes when you ask.",
   },
 ];
+
 
 // Both founders have equal standing: same markup, same styling, same data.
 const founders = [
@@ -68,11 +147,14 @@ const jsonLd = {
       },
       image: { "@id": `${SITE_URL}/#logo` },
       knowsAbout: [
+        "Artificial intelligence",
         "Personal context models",
-        "AI personal management",
-        "Human data streams",
-        "Wearable data",
-        "Personal productivity",
+        "Personal finance",
+        "Health pattern detection",
+        "Mental and emotional wellbeing",
+        "Habits and recovery",
+        "Productivity",
+        "Social platforms",
         "Privacy-preserving embeddings",
       ],
     },
@@ -128,49 +210,47 @@ const jsonLd = {
   ],
 };
 
-function Section({
+// One screen, one idea: a short title, at most one sentence, one visual.
+function Scene({
   id,
-  kicker,
   title,
+  sub,
   children,
-  visual,
-  caption,
+  band = false,
 }: {
-  id?: string;
-  kicker: string;
+  id: string;
   title: string;
-  children: ReactNode;
-  visual?: ReactNode;
-  caption?: string;
+  sub?: string;
+  children?: ReactNode;
+  band?: boolean;
 }) {
-  const hid = `h-${kicker.toLowerCase().replace(/\s+/g, "-")}`;
+  const hid = `h-${id}`;
   return (
     <section
       id={id}
       aria-labelledby={hid}
-      className="mx-auto w-full max-w-4xl px-6 py-24 sm:py-32"
+      className={`scene relative flex min-h-svh w-full items-center overflow-hidden border-t border-[var(--rule)] ${
+        band ? "bg-[var(--band)]" : ""
+      }`}
     >
-      <Reveal>
-        <p className="mb-4 text-xs uppercase tracking-[0.25em] text-[var(--cream-dim)]">{kicker}</p>
-        <h2 id={hid} className="max-w-2xl text-3xl font-light leading-tight tracking-[-0.02em] sm:text-5xl">
-          {title}
-        </h2>
-        <div className="mt-6 max-w-xl text-base leading-relaxed text-[var(--cream-dim)] sm:text-lg">
-          {children}
-        </div>
-      </Reveal>
-      {visual && (
-        <Reveal className="mt-12 rounded-2xl border border-cream/10 bg-white/[0.02] p-4 sm:p-8" delay={0.1}>
-          <figure>
-            {visual}
-            {caption && (
-              <figcaption className="mt-4 text-center text-xs tracking-wide text-[var(--cream-dim)]">
-                {caption}
-              </figcaption>
-            )}
-          </figure>
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 py-28">
+        <Reveal>
+          <h2
+            id={hid}
+            className="max-w-4xl font-serif text-5xl font-medium leading-[1.02] text-[var(--ink)] sm:text-7xl"
+          >
+            {title}
+          </h2>
+          {sub && (
+            <p className="mt-8 max-w-xl text-lg text-[var(--ink-dim)] sm:text-2xl">{sub}</p>
+          )}
         </Reveal>
-      )}
+        {children && (
+          <Reveal className="mt-12" delay={0.15}>
+            {children}
+          </Reveal>
+        )}
+      </div>
     </section>
   );
 }
@@ -184,233 +264,276 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <ScrollProgress />
+
+      {/* ---------- header ---------- */}
+      <header className="border-b border-[var(--rule)] px-6 py-4">
+        <div className="mx-auto flex max-w-5xl items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="Voidback logo"
+            fetchPriority="high"
+            decoding="async"
+            width={464}
+            height={520}
+            className="logo-inv h-9 w-auto"
+          />
+          <p className="font-serif text-2xl text-[var(--ink)]">Voidback</p>
+        </div>
+      </header>
 
       <main className="flex flex-1 flex-col items-center">
-        {/* ---------- hero ---------- */}
-        <section className="relative flex min-h-svh w-full flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-8">
+        {/* ---------- 1. hero ---------- */}
+        <section className="scene relative w-full overflow-hidden">
           <div
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] items-center justify-center bg-[var(--accent)] md:flex"
             aria-hidden="true"
-            className="hero-glow pointer-events-none absolute top-1/2 left-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2"
-          />
-          <header className="relative flex max-w-3xl flex-col items-center gap-8 text-center">
-            <div
-              className="hero-in flex items-center justify-center gap-[0.18em] text-[clamp(3.5rem,14vw,9rem)]"
-              style={{ ["--d" as string]: "0s" }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo.png"
-                alt="Voidback logo"
-                fetchPriority="high"
-                decoding="async"
-                width={465}
-                height={525}
-                className="h-[0.95em] w-auto"
-              />
-              <h1 className="font-light leading-none tracking-[-0.04em]">
-                Voidback
-                <span className="sr-only"> — human context layers that compound</span>
-              </h1>
-            </div>
-            <p
-              className="hero-in max-w-2xl text-lg leading-relaxed sm:text-2xl"
-              style={{ ["--d" as string]: "0.25s" }}
-            >
-              Connecting different streams of data to form an accurate model of people, and
-              connecting the dots they can&apos;t.
-            </p>
-            <p
-              className="hero-in text-sm uppercase tracking-[0.25em] text-[var(--cream-dim)]"
-              style={{ ["--d" as string]: "0.5s" }}
-            >
-              Human context layers that compound
-            </p>
-          </header>
-
-          <a
-            href="#argument"
-            aria-label="Scroll down"
-            className="hero-in relative mt-16 text-[var(--cream-dim)] transition-colors hover:text-[var(--cream)]"
-            style={{ ["--d" as string]: "0.9s" }}
           >
-            <span className="bob block">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 4v16M5 13l7 7 7-7" />
-              </svg>
-            </span>
-          </a>
-        </section>
-
-        {/* ---------- argument ---------- */}
-        <Section id="argument" kicker="The argument" title="You can't optimize a life you haven't modeled.">
-          <p>
-            Optimizing someone&apos;s life without an accurate model of them means optimizing for a
-            guess, one built on insufficient data. So we start with the model, and everything else
-            follows from it.
-          </p>
-        </Section>
-
-        <Section
-          kicker="Streams"
-          title="Many streams, one person."
-          visual={<StreamsGraph />}
-          caption="Illustrative. Each stream is a fragment; together they form a model."
-        >
-          <p>
-            Physical, mental and economic data each tell a fragment of the story. Together they form
-            a model accurate enough to act on, and to connect dots a person can&apos;t connect alone.
-          </p>
-        </Section>
-
-        <Section
-          kicker="Compounding"
-          title="Context that compounds."
-          visual={<CompoundChart />}
-          caption="Illustrative. Not measured data."
-        >
-          <p>
-            Every stream adds a layer, and each layer makes the others more meaningful. The model
-            gets sharper the longer it runs and the more it sees.
-          </p>
-        </Section>
-
-        <Section
-          kicker="Social graph"
-          title="People like you."
-          visual={<PeopleGraph />}
-          caption="Every dot is an anonymous person, clustered with people like them."
-        >
-          <p>
-            Every person&apos;s model is clustered with like-minded people. The agent learns how
-            these people operate and what they&apos;re good at, and it knows what went wrong in the
-            lives of people like you, so it can connect dots for you.
-          </p>
-        </Section>
-
-        {/* ---------- privacy ---------- */}
-        <Section
-          kicker="Privacy"
-          title="Anonymous by design."
-          visual={<EmbeddingBars />}
-          caption="What a person looks like to us: numbers only our agents can read."
-        >
-          <p>We don&apos;t know anything about you. The models we build do, and everything is noted in embeddings that only our agents understand.</p>
-          <ul className="mt-6 space-y-3 text-sm sm:text-base">
-            <li>
-              <span className="text-[var(--cream)]">Anonymity first.</span> People are clustered and
-              compared as embeddings, not readable profiles.
-            </li>
-            <li>
-              <span className="text-[var(--cream)]">Gone at your request.</span> Everything vanishes
-              when you ask.
-            </li>
-            <li>
-              <span className="text-[var(--cream)]">Behind our backend.</span> The models sit behind
-              a backend that goes through security audits.
-            </li>
-            <li>
-              <span className="text-[var(--cream)]">Through review.</span> Our apps go through Apple
-              review before they reach you.
-            </li>
-          </ul>
-        </Section>
-
-        {/* ---------- ANTP ---------- */}
-        <section id="antp" className="flex w-full flex-col items-center px-6 py-24 text-center sm:py-32">
-          <Reveal className="flex flex-col items-center gap-6">
-            <p className="text-xs uppercase tracking-[0.25em] text-[var(--cream-dim)]">
-              The model in practice
-            </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/antp-mark.png" alt="ANTP logo" loading="lazy" decoding="async" width={269} height={352} className="h-24 w-auto" />
-            <h2 className="text-4xl font-light tracking-[-0.02em] sm:text-5xl">ANTP</h2>
-            <p className="max-w-md text-base leading-relaxed sm:text-lg">{ANTP_DESCRIPTION}</p>
-            <a
-              href="https://antplatform.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm tracking-wide underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:decoration-[var(--cream)]"
-            >
-              antplatform.ai
-            </a>
-          </Reveal>
+            <img src="/logo.png" alt="" width={464} height={520} className="logo-white h-40 w-auto" />
+          </div>
+          <div className="relative z-10 mx-auto grid min-h-[calc(100svh-4.5rem)] w-full max-w-5xl items-center gap-10 px-6 py-12">
+            <div className="max-w-xl">
+              <h1 className="font-serif text-4xl font-normal leading-[1.1] text-[var(--ink)] sm:text-6xl">
+                {HEADLINE.split(" ").map((w, i) => (
+                  <span key={i}>
+                    <span className="hero-word" style={{ ["--d" as string]: `${0.1 + i * 0.07}s` }}>
+                      {w}
+                    </span>{" "}
+                  </span>
+                ))}
+              </h1>
+              <p
+                className="hero-in mt-8 max-w-md text-xl text-[var(--ink-dim)] sm:text-2xl"
+                style={{ ["--d" as string]: "1.4s" }}
+              >
+                AI for the hard parts of life.
+              </p>
+              <a
+                href="#areas"
+                className="hero-in mt-10 inline-flex items-center gap-2 text-base font-medium text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 hover:decoration-[var(--ink)]"
+                style={{ ["--d" as string]: "1.8s" }}
+              >
+                See how
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v16M5 13l7 7 7-7" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </section>
 
-        {/* ---------- team ---------- */}
-        <Section
-          kicker="The team"
-          title="Built with the people who use it."
-          visual={<FeedbackLoop />}
-          caption="Listen, change, test, repeat."
+        {/* ---------- 2. areas ---------- */}
+        <Scene id="areas" title="One platform for every part of your life." band>
+          <AreasCycle />
+        </Scene>
+
+        {/* ---------- 2b. within ---------- */}
+        <Scene
+          id="within"
+          title="How did you sleep before your last bad day?"
+        />
+
+        {/* ---------- 4. ANTP ---------- */}
+        <Scene id="antp" title="Meet ANTP." sub="Friends, stories and an Agent." band>
+          <a
+            href="https://antplatform.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`text-base font-medium text-[var(--ink)] ${link}`}
+          >
+            antplatform.ai
+          </a>
+          <p className="mono mt-4 text-xs text-[var(--ink-dim)]">Free on iPhone</p>
+        </Scene>
+
+        {/* ---------- 4b. the agent ---------- */}
+        <Scene
+          id="agent"
+          title="An agent for every part of life."
+          sub="It finds patterns you can't, like how food, sleep, stress or a new medication connect."
         >
-          <p>
-            Voidback is built by its founders, {founders[0].name} &amp; {founders[1].name}. We work every day to
-            get things done. We listen to our beta testers, change the product based on what they
-            tell us, and then do it all again.
-          </p>
-          <ul className="mt-8 grid max-w-md grid-cols-2 gap-6 text-[var(--cream)]">
+          <Shots items={antpScreens} cols="sm:grid-cols-4" />
+        </Scene>
+
+        {/* ---------- 4c. the social layer ---------- */}
+        <Scene id="social" title="And people to share it with." band>
+          <Shots items={socialScreens} cols="sm:grid-cols-3" round="rounded-[12.5%/5.8%] border-0" />
+        </Scene>
+
+        {/* ---------- 5. control ---------- */}
+        <Scene id="control" title="You decide what stays.">
+          <ul className="max-w-xl divide-y divide-[var(--rule)] border-y border-[var(--rule)] text-left">
+            {["Leave any time.", "Everything vanishes when you ask.", "Stay anonymous."].map((t, i) => (
+              <li key={t} className="flex items-center gap-4 py-5">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--ink)"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
+                  <path
+                    d="M7 12.5l3.2 3.2L17 9"
+                    pathLength={1}
+                    className="draw"
+                    style={{ ["--d" as string]: `${0.4 + i * 0.4}s` }}
+                  />
+                </svg>
+                <span
+                  className="rise font-serif text-2xl text-[var(--ink)] sm:text-4xl"
+                  style={{ ["--d" as string]: `${i * 0.4}s` }}
+                >
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Scene>
+
+        {/* ---------- 6. scope ---------- */}
+        <Scene id="scope" title="The whole stack." band>
+          <ul className="grid max-w-2xl gap-4 sm:grid-cols-2">
+            {["Software", "Hardware"].map((name) => (
+              <li
+                key={name}
+                className="cell flex min-h-48 flex-col justify-end bg-white p-8"
+              >
+                <p className="cell-text font-serif text-3xl sm:text-4xl">{name}</p>
+              </li>
+            ))}
+          </ul>
+        </Scene>
+
+        {/* ---------- 6b. courage ---------- */}
+        <Scene
+          id="courage"
+          title="We chose the hard one."
+          sub="The difficulty is the reason."
+        />
+
+        {/* ---------- 7. loop ---------- */}
+        <section
+          id="loop"
+          aria-labelledby="h-loop"
+          className="scene flex min-h-svh w-full items-center border-t border-[var(--rule)]"
+        >
+          <div className="mx-auto w-full max-w-5xl px-6 py-24">
+            <Reveal>
+              <h2 id="h-loop" className="font-serif text-5xl font-medium leading-[1.02] text-[var(--ink)] sm:text-7xl">
+                You speak. We ship.
+              </h2>
+              <p className="mt-10 font-serif text-3xl text-[var(--ink)] sm:text-5xl" aria-label="Launch, listen, fix, update">
+                {["Launch.", "Listen.", "Fix.", "Update."].map((w, i) => (
+                  <span key={w}>
+                    <span className="cyc" style={{ ["--d" as string]: `${i * 1.5}s` }}>
+                      {w}
+                    </span>{" "}
+                  </span>
+                ))}
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ---------- 8. team ---------- */}
+        <Scene id="team" title="Two founders. All in." band>
+          <ul className="grid max-w-lg grid-cols-2 gap-8">
             {founders.map((f) => (
               <li key={f.name}>
                 <a
                   href={f.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:decoration-[var(--cream)]"
+                  className={`font-serif text-2xl text-[var(--ink)] sm:text-3xl ${link}`}
                 >
                   {f.name}
                 </a>
-                <span className="mt-1 block text-xs uppercase tracking-[0.2em] text-[var(--cream-dim)]">
+                <span className="mt-2 block text-xs font-medium uppercase tracking-[0.2em] text-[var(--ink-dim)]">
                   Founder
                 </span>
               </li>
             ))}
           </ul>
-        </Section>
+        </Scene>
 
-        {/* ---------- questions ---------- */}
-        <section className="mx-auto w-full max-w-2xl px-6 pb-24 sm:pb-32">
-          <Reveal>
-            <p className="mb-8 text-xs uppercase tracking-[0.25em] text-[var(--cream-dim)]">Questions</p>
-            <dl className="space-y-8 text-base leading-relaxed text-[var(--cream-dim)]">
-              {faqs.map((f) => (
-                <div key={f.q}>
-                  <dt className="text-[var(--cream)]">{f.q}</dt>
-                  <dd className="mt-1">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+        {/* ---------- 9. questions ---------- */}
+        <section
+          id="questions"
+          aria-labelledby="h-questions"
+          className="scene w-full border-t border-[var(--rule)]"
+        >
+          <div className="mx-auto w-full max-w-5xl px-6 py-24">
+            <Reveal>
+              <h2
+                id="h-questions"
+                className="mb-10 font-serif text-5xl font-medium text-[var(--ink)] sm:text-6xl"
+              >
+                Questions
+              </h2>
+              <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                {faqs.map((f) => (
+                  <details key={f.q} className="group py-1">
+                    <summary className="flex items-center justify-between gap-4 py-4 font-serif text-lg text-[var(--ink)] sm:text-xl">
+                      {f.q}
+                      <span aria-hidden="true" className="plus shrink-0 text-2xl leading-none text-[var(--ink-dim)]">
+                        +
+                      </span>
+                    </summary>
+                    <p className="pb-5 text-base leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </Reveal>
+          </div>
         </section>
+        {/* ---------- 9. start ---------- */}
+        <Scene id="start" title="Start with ANTP.">
+          <a
+            href="https://antplatform.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta mono inline-flex items-center gap-3 bg-[var(--accent)] px-7 py-4 text-sm font-medium text-white"
+          >
+            antplatform.ai
+            <span aria-hidden="true">→</span>
+          </a>
+        </Scene>
       </main>
 
-      <footer className="flex flex-col items-center gap-3 px-8 pb-10 text-center text-xs tracking-wide text-[var(--cream-dim)]">
-        <a
-          href={TWITTER_URL}
-          target="_blank"
-          rel="me noopener noreferrer"
-          className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:text-[var(--cream)] hover:decoration-[var(--cream)]"
-        >
-          @{TWITTER_HANDLE} on X
-        </a>
-        <a
-          href={LINKEDIN_URL}
-          target="_blank"
-          rel="me noopener noreferrer"
-          className="underline decoration-[var(--cream-dim)] underline-offset-4 transition-colors hover:text-[var(--cream)] hover:decoration-[var(--cream)]"
-        >
-          Voidback on LinkedIn
-        </a>
-        <span>© 2026 Voidback, Inc.</span>
+      <footer className="w-full border-t border-[var(--rule)] bg-[var(--band)] px-6 py-8 text-sm text-[var(--ink-dim)]">
+        <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Voidback, Inc. A Delaware C corporation.</p>
+          <ul className="flex gap-6">
+            <li>
+              <a href={TWITTER_URL} target="_blank" rel="me noopener noreferrer" className={link}>
+                @{TWITTER_HANDLE} on X
+              </a>
+            </li>
+            <li>
+              <a href={LINKEDIN_URL} target="_blank" rel="me noopener noreferrer" className={link}>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
       </footer>
     </>
   );

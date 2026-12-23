@@ -1,3 +1,4 @@
+import { Geist, Geist_Mono } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import {
@@ -24,13 +25,13 @@ export const metadata: Metadata = {
   keywords: [
     "Voidback",
     "ANTP",
-    "AI manager",
+    "post-AGI platform",
+    "AI for everyday life",
     "personal AI",
-    "personal context model",
-    "human context layers",
-    "AI that knows you",
-    "wearable data AI",
-    "AI life management",
+    "AI life platform",
+    "AI health patterns",
+    "AI financial services",
+    "AI mental health support",
     "privacy-first AI",
   ],
   robots: {
@@ -62,13 +63,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0a09",
-  colorScheme: "dark",
+  themeColor: "#f8f8f6",
+  colorScheme: "light",
 };
+
+const geist = Geist({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap" });
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

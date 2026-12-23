@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Fades/slides content in (and starts any graph animations inside it) when it
-// scrolls into view. Content is fully visible without JS; the hidden state is
-// only applied by this effect, and never to anything already on screen.
+// Fades and lifts content in when it scrolls into view. Content is fully
+// visible without JS; the hidden state is only applied by this effect, and
+// never to anything already on screen.
 export default function Reveal({
   children,
   className = "",
@@ -31,7 +31,7 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.2 },
     );
     io.observe(el);
     return () => io.disconnect();
