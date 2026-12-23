@@ -261,40 +261,25 @@ const UNDER_DEVELOPMENT = true;
 export default function Home() {
   if (UNDER_DEVELOPMENT) {
     return (
-      <main className="relative flex min-h-svh flex-col items-center justify-center px-6">
-        <span className="tick tl" aria-hidden="true" />
-        <span className="tick tr" aria-hidden="true" />
-        <span className="tick bl" aria-hidden="true" />
-        <span className="tick br" aria-hidden="true" />
-
-        <div className="flex flex-col items-center text-center">
+      <main className="flex min-h-svh flex-col px-8 py-10 sm:px-14">
+        <header>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.png"
-            alt=""
-            width={464}
-            height={520}
-            fetchPriority="high"
-            className="h-20 w-auto sm:h-24"
-          />
-          <h1 className="mt-8 font-serif text-4xl font-medium tracking-tight text-[var(--ink)] sm:text-6xl">
+          <img src="/logo.png" alt="Voidback" width={464} height={520} fetchPriority="high" className="h-10 w-auto" />
+        </header>
+
+        <section className="flex flex-1 flex-col justify-center py-16">
+          <h1 className="soon-title text-5xl text-[var(--ink)] sm:text-7xl">
             Voidback
+            <br />
+            Financial Services
           </h1>
-          <p className="mono mt-3 text-[11px] text-[var(--ink-dim)]">Financial Services</p>
+          <div className="mt-10 h-px w-24 bg-[var(--ink)]" aria-hidden="true" />
+          <p className="mono mt-6 text-xs text-[var(--ink-dim)]">Coming soon</p>
+        </section>
 
-          <div className="mt-12 h-px w-56 bg-[var(--rule)]" aria-hidden="true">
-            <div className="build-bar h-px w-1/4 bg-[var(--ink)]" />
-          </div>
-
-          <p className="mono mt-6 flex items-center gap-3 text-xs text-[var(--ink)]">
-            <span className="status-dot" aria-hidden="true" />
-            Under construction
-          </p>
-        </div>
-
-        <p className="mono absolute bottom-8 text-[10px] text-[var(--ink-dim)]">
-          © 2026 Voidback, Inc.
-        </p>
+        <footer className="border-t border-[var(--rule)] pt-5">
+          <p className="mono text-[11px] text-[var(--ink-dim)]">Delaware incorporated firm</p>
+        </footer>
       </main>
     );
   }
